@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hóa học 12 – Toàn bộ Công thức & Phương trình</title>
+<style>
+  <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta name="theme-color" content="#0b1220">
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg1:#0b1220; --bg2:#111c33;
+    --card:rgba(255,255,255,.045);
+    --card-h:rgba(255,255,255,.085);
+    --line:rgba(255,255,255,.10);
+    --txt:#e8eefc; --dim:#93a4c4;
+    --acc:#38bdf8; --acc2:#a78bfa; --ok:#34d399;
+  }
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+    background:radial-gradient(1200px 700px at 15% -10%, #1e2a4a 0%, var(--bg1) 55%),
+               linear-gradient(160deg,var(--bg1),var(--bg2));
+    background-attachment:fixed;
+    color:var(--txt); min-height:100vh; padding-bottom:60px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(11,18,32,.82);
+    border-bottom:1px solid var(--line);
+    padding:14px 16px 10px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; max-width:1180px; margin:0 auto 10px; }
+  .brand h1{
+    font-size:19px; font-weight:800; letter-spacing:.2px;
+    background:linear-gradient(90deg,var(--acc),var(--acc2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .brand .sub{ font-size:12px; color:var(--dim); margin-left:auto; }
+  .logo{
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--acc),var(--acc2));
+    font-size:18px; box-shadow:0 6px 18px rgba(56,189,248,.28);
+  }
+
+  .searchwrap{ max-width:1180px; margin:0 auto; position:relative; }
+  #search{
+    width:100%; padding:12px 42px 12px 40px;
+    background:rgba(255,255,255,.06);
+    border:1px solid var(--line); border-radius:12px;
+    color:var(--txt); font-size:15px; outline:none;
+    transition:.2s;
+  }
+  #search:focus{ border-color:var(--acc); box-shadow:0 0 0 3px rgba(56,189,248,.15); }
+  #search::placeholder{ color:#6b7c9c; }
+  .sicon{ position:absolute; left:13px; top:50%; transform:translateY(-50%); opacity:.6; }
+  #clear{
+    position:absolute; right:10px; top:50%; transform:translateY(-50%);
+    background:none;border:none;color:var(--dim);font-size:18px;cursor:pointer;
+    display:none; padding:4px 8px; border-radius:8px;
+  }
+  #clear:hover{ background:rgba(255,255,255,.08); color:#fff; }
+
+  /* ---------- CHIPS ---------- */
+  .chips{
+    display:flex; gap:8px; overflow-x:auto; padding:12px 0 4px;
+    max-width:1180px; margin:0 auto; scrollbar-width:none;
+  }
+  .chips::-webkit-scrollbar{ display:none; }
+  .chip{
+    flex:0 0 auto; padding:8px 14px; border-radius:999px;
+    background:rgba(255,255,255,.05); border:1px solid var(--line);
+    color:var(--dim); font-size:13px; font-weight:600; cursor:pointer;
+    white-space:nowrap; transition:.18s; user-select:none;
+  }
+  .chip:hover{ background:var(--card-h); color:var(--txt); }
+  .chip.on{
+    background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(167,139,250,.22));
+    border-color:var(--acc); color:#fff;
+  }
+
+  /* ---------- CONTENT ---------- */
+  main{ max-width:1180px; margin:0 auto; padding:18px 16px; }
+  .stat{ font-size:13px; color:var(--dim); margin-bottom:14px; }
+  .stat b{ color:var(--acc); }
+
+  .cat{ margin-bottom:34px; animation:fade .35s ease; }
+  @keyframes fade{ from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+
+  .cat-title{
+    display:flex; align-items:center; gap:10px;
+    font-size:18px; font-weight:800; margin-bottom:14px;
+    padding-bottom:10px; border-bottom:1px solid var(--line);
+  }
+  .cat-icon{ font-size:22px; }
+  .cat-count{
+    margin-left:auto; font-size:12px; font-weight:700;
+    background:rgba(56,189,248,.14); color:var(--acc);
+    padding:3px 10px; border-radius:999px; border:1px solid rgba(56,189,248,.25);
+  }
+
+  .group{ margin-bottom:18px; }
+  .group-title{
+    font-size:13px; font-weight:700; text-transform:uppercase;
+    letter-spacing:.7px; color:var(--acc2); margin-bottom:10px;
+    padding-left:10px; border-left:3px solid var(--acc2);
+  }
+
+  .cards{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:10px;
+  }
+  .card{
+    position:relative;
+    background:var(--card); border:1px solid var(--line);
+    border-radius:13px; padding:13px 40px 13px 14px;
+    transition:.18s; overflow:hidden;
+  }
+  .card::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:3px;
+    background:linear-gradient(180deg,var(--acc),var(--acc2));
+    opacity:0; transition:.2s;
+  }
+  .card:hover{ background:var(--card-h); border-color:rgba(56,189,248,.35); transform:translateY(-2px); }
+  .card:hover::before{ opacity:1; }
+
+  .card-n{ font-size:12.5px; color:var(--dim); font-weight:600; margin-bottom:6px; line-height:1.35; }
+  .card-f{
+    font-size:16.5px; font-weight:700; line-height:1.65; color:#fff;
+    font-family:"Cambria","Times New Roman",serif; letter-spacing:.2px;
+    word-break:break-word;
+  }
+  .card-f sub, .card-f sup{ font-size:.68em; }
+  .card-c{
+    margin-top:7px; font-size:11.5px; color:var(--acc);
+    background:rgba(56,189,248,.08); display:inline-block;
+    padding:2px 8px; border-radius:6px; line-height:1.5;
+  }
+
+  .copy{
+    position:absolute; top:9px; right:9px;
+    width:28px;height:28px;border-radius:8px;
+    background:rgba(255,255,255,.06); border:1px solid var(--line);
+    color:var(--dim); cursor:pointer; font-size:13px; opacity:0;
+    transition:.18s; display:grid; place-items:center;
+  }
+  .card:hover .copy{ opacity:1; }
+  .copy:hover{ background:var(--acc); color:#001; border-color:var(--acc); }
+  .copy.done{ background:var(--ok); color:#002; border-color:var(--ok); opacity:1; }
+
+  .empty{ text-align:center; padding:60px 20px; color:var(--dim); }
+  .empty div{ font-size:48px; margin-bottom:12px; opacity:.5; }
+
+  /* ---------- TOAST ---------- */
+  #toast{
+    position:fixed; bottom:24px; left:50%; transform:translate(-50%,80px);
+    background:linear-gradient(135deg,var(--ok),#059669);
+    color:#001; padding:11px 22px; border-radius:12px;
+    font-weight:700; font-size:14px; opacity:0; pointer-events:none;
+    transition:.28s cubic-bezier(.2,.8,.3,1); z-index:99;
+    box-shadow:0 10px 30px rgba(52,211,153,.35);
+  }
+  #toast.show{ transform:translate(-50%,0); opacity:1; }
+
+  footer{ text-align:center; color:var(--dim); font-size:12px; padding:24px 16px 0; }
+
+  @media(max-width:600px){
+    .brand h1{ font-size:16px; }
+    .brand .sub{ display:none; }
+    .cards{ grid-template-columns:1fr; }
+    .card-f{ font-size:15px; }
+  }
+</style>
+</head>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+  </script>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">⚗️</div>
+    <h1>HÓA HỌC 12 · Công thức &amp; Phương trình</h1>
+    <span class="sub">Tra cứu nhanh · Offline</span>
+  </div>
+  <div class="searchwrap">
+    <span class="sicon">🔍</span>
+    <input id="search" type="text" placeholder="Tìm công thức, phương trình, tên chất… (vd: este, glucozơ, Fe, HNO3)">
+    <button id="clear" title="Xóa">✕</button>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+
+<main>
+  <div class="stat" id="stat"></div>
+  <div id="content"></div>
+</main>
+
+<footer>📚 Tổng hợp theo chương trình Hóa học 12 (GDPT 2018) · Nhấn ⧉ để sao chép công thức</footer>
+<div id="toast">✓ Đã sao chép!</div>
+
+<script>
+/* ============================================================
+   DỮ LIỆU: TOÀN BỘ CÔNG THỨC & PHƯƠNG TRÌNH HÓA HỌC 12
+   ============================================================ */
+const DATA = [
+
+/* ══════════════ 1. ESTE – LIPID ══════════════ */
+{
+  id:'ester', icon:'🧴', name:'Este – Lipid',
+  groups:[
+    {
+      title:'Công thức tổng quát',
+      items:[
+        {n:'Este đơn chức', f:'R–COO–R′', c:'R: H hoặc gốc hiđrocacbon; R′: gốc hiđrocacbon'},
+        {n:'Este no, đơn chức, mạch hở', f:'C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub>', c:'n ≥ 2'},
+        {n:'Este không no, 1 nối đôi C=C, đơn chức', f:'C<sub>n</sub>H<sub>2n–2</sub>O<sub>2</sub>', c:'n ≥ 3'},
+        {n:'Este đơn chức của phenol', f:'R–COO–C<sub>6</sub>H<sub>5</sub>'},
+        {n:'Este 2 chức (axit 2 chức + ancol đơn chức)', f:'C<sub>n</sub>H<sub>2n–2</sub>O<sub>4</sub>', c:'n ≥ 4'},
+        {n:'Este 2 chức (axit đơn chức + ancol 2 chức)', f:'C<sub>n</sub>H<sub>2n–2</sub>O<sub>4</sub>', c:'n ≥ 4'},
+        {n:'Công thức chung của este', f:'C<sub>n</sub>H<sub>2n+2–2k</sub>O<sub>2z</sub>', c:'k: số liên kết π + vòng; z: số nhóm chức este'},
+        {n:'Metyl axetat', f:'CH<sub>3</sub>COOCH<sub>3</sub>', c:'C₃H₆O₂ · M = 74'},
+        {n:'Etyl axetat', f:'CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>', c:'C₄H₈O₂ · M = 88'},
+        {n:'Metyl acrylat', f:'CH<sub>2</sub>=CH–COOCH<sub>3</sub>', c:'C₄H₆O₂'},
+        {n:'Vinyl axetat', f:'CH<sub>3</sub>COOCH=CH<sub>2</sub>', c:'C₄H₆O₂'},
+        {n:'Phenyl axetat', f:'CH<sub>3</sub>COOC<sub>6</sub>H<sub>5</sub>', c:'C₈H₈O₂'},
+      ]
+    },
+    {
+      title:'Tính chất hóa học',
+      items:[
+        {n:'Thủy phân trong môi trường axit (thuận nghịch)', f:'RCOOR′ + H<sub>2</sub>O ⇄ RCOOH + R′OH', c:'H₂SO₄ loãng, t°'},
+        {n:'Thủy phân trong môi trường bazơ (xà phòng hóa)', f:'RCOOR′ + NaOH → RCOONa + R′OH', c:'t°'},
+        {n:'Este của phenol + kiềm (tỉ lệ 1 : 2)', f:'RCOOC<sub>6</sub>H<sub>5</sub> + 2NaOH → RCOONa + C<sub>6</sub>H<sub>5</sub>ONa + H<sub>2</sub>O', c:'t°'},
+        {n:'Khử este bằng LiAlH₄', f:'RCOOR′ + 4[H] → RCH<sub>2</sub>OH + R′OH', c:'LiAlH₄, t°'},
+        {n:'Phản ứng cháy của este no đơn chức', f:'C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> + (3n–2)/2 O<sub>2</sub> → nCO<sub>2</sub> + nH<sub>2</sub>O', c:'nCO₂ = nH₂O'},
+        {n:'Cộng H₂ vào este không no', f:'C<sub>n</sub>H<sub>2n–2</sub>O<sub>2</sub> + H<sub>2</sub> → C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub>', c:'Ni, t°'},
+        {n:'Cộng Br₂ vào este không no', f:'C<sub>n</sub>H<sub>2n–2</sub>O<sub>2</sub> + Br<sub>2</sub> → C<sub>n</sub>H<sub>2n–2</sub>O<sub>2</sub>Br<sub>2</sub>'},
+      ]
+    },
+    {
+      title:'Điều chế',
+      items:[
+        {n:'Phản ứng este hóa (thuận nghịch)', f:'RCOOH + R′OH ⇄ RCOOR′ + H<sub>2</sub>O', c:'H₂SO₄ đặc, t°'},
+        {n:'Từ anhiđrit axit', f:'(RCO)<sub>2</sub>O + R′OH → RCOOR′ + RCOOH'},
+        {n:'Từ clorua axit', f:'RCOCl + R′OH → RCOOR′ + HCl'},
+        {n:'Từ muối cacboxylat + dẫn xuất halogen', f:'RCOONa + R′Cl → RCOOR′ + NaCl', c:'t°'},
+      ]
+    },
+    {
+      title:'Lipid – Chất béo',
+      items:[
+        {n:'Công thức chung của chất béo (triglixerit)', f:'(RCOO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>', c:'R là gốc hiđrocacbon no, mạch dài, không phân nhánh'},
+        {n:'Tristearin (béo rắn)', f:'(C<sub>17</sub>H<sub>35</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>', c:'C₅₇H₁₁₀O₆'},
+        {n:'Triolein (béo lỏng)', f:'(C<sub>17</sub>H<sub>33</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>', c:'C₅₇H₁₀₄O₆'},
+        {n:'Trilinolein (béo lỏng)', f:'(C<sub>17</sub>H<sub>31</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>', c:'C₅₇H₉₈O₆'},
+        {n:'Thủy phân chất béo (môi trường axit)', f:'(RCOO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> + 3H<sub>2</sub>O ⇄ 3RCOOH + C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub>', c:'H⁺, t°'},
+        {n:'Xà phòng hóa chất béo', f:'(RCOO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> + 3NaOH → 3RCOONa + C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub>', c:'t°'},
+        {n:'Hiđro hóa dầu thực vật (lỏng → rắn)', f:'(C<sub>17</sub>H<sub>33</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> + 3H<sub>2</sub> → (C<sub>17</sub>H<sub>35</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>', c:'Ni, t°, p'},
+        {n:'Chỉ số axit', f:'Chỉ số axit = số mg KOH trung hòa axit béo tự do trong 1 gam chất béo'},
+        {n:'Chỉ số xà phòng hóa', f:'Chỉ số xà phòng hóa = chỉ số axit + chỉ số este'},
+        {n:'Chỉ số iot', f:'Số gam I<sub>2</sub> cộng vào 100 gam chất béo'},
+      ]
+    }
+  ]
+},
+
+/* ══════════════ 2. CARBOHYDRATE ══════════════ */
+{
+  id:'carb', icon:'🍬', name:'Carbohydrate',
+  groups:[
+    {
+      title:'Phân loại',
+      items:[
+        {n:'Monosaccarit', f:'Glucozơ C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> · Fructozơ C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>', c:'M = 180'},
+        {n:'Đisaccarit', f:'Saccarozơ C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> · Mantozơ C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>', c:'M = 342'},
+        {n:'Polisaccarit', f:'Tinh bột (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> · Xenlulozơ (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>'},
+      ]
+    },
+    {
+      title:'GLUCOZƠ (C₆H₁₂O₆)',
+      items:[
+        {n:'CTCT mạch hở', f:'CH<sub>2</sub>OH–[CHOH]<sub>4</sub>–CHO', c:'5 nhóm –OH + 1 nhóm –CHO'},
+        {n:'Tráng bạc (phản ứng với AgNO₃/NH₃)', f:'CH<sub>2</sub>OH(CHOH)<sub>4</sub>CHO + 2AgNO<sub>3</sub> + 3NH<sub>3</sub> + H<sub>2</sub>O → CH<sub>2</sub>OH(CHOH)<sub>4</sub>COONH<sub>4</sub> + 2Ag↓ + 2NH<sub>4</sub>NO<sub>3</sub>', c:'t° · 1 mol glucozơ → 2 mol Ag'},
+        {n:'Oxi hóa bằng Cu(OH)₂/NaOH, t°', f:'CH<sub>2</sub>OH(CHOH)<sub>4</sub>CHO + 2Cu(OH)<sub>2</sub> + NaOH → CH<sub>2</sub>OH(CHOH)<sub>4</sub>COONa + Cu<sub>2</sub>O↓ + 3H<sub>2</sub>O', c:'kết tủa đỏ gạch Cu₂O'},
+        {n:'Khử bằng H₂', f:'CH<sub>2</sub>OH(CHOH)<sub>4</sub>CHO + H<sub>2</sub> → CH<sub>2</sub>OH(CHOH)<sub>4</sub>CH<sub>2</sub>OH', c:'Ni, t° → sobitol'},
+        {n:'Oxi hóa bằng nước brom', f:'CH<sub>2</sub>OH(CHOH)<sub>4</sub>CHO + Br<sub>2</sub> + H<sub>2</sub>O → CH<sub>2</sub>OH(CHOH)<sub>4</sub>COOH + 2HBr', c:'làm mất màu Br₂'},
+        {n:'Phản ứng với Cu(OH)₂ ở t° thường', f:'2C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + Cu(OH)<sub>2</sub> → (C<sub>6</sub>H<sub>11</sub>O<sub>6</sub>)<sub>2</sub>Cu + 2H<sub>2</sub>O', c:'dd xanh lam (ancol đa chức)'},
+        {n:'Lên men rượu', f:'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> → 2C<sub>2</sub>H<sub>5</sub>OH + 2CO<sub>2</sub>↑', c:'enzim, 30–35°C'},
+        {n:'Lên men lactic', f:'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> → 2CH<sub>3</sub>CH(OH)COOH', c:'vi khuẩn lactic'},
+        {n:'Tạo metyl glucozit', f:'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + CH<sub>3</sub>OH → C<sub>6</sub>H<sub>11</sub>O<sub>6</sub>CH<sub>3</sub> + H<sub>2</sub>O', c:'HCl khí'},
+      ]
+    },
+    {
+      title:'FRUCTOZƠ (C₆H₁₂O₆)',
+      items:[
+        {n:'CTCT mạch hở', f:'CH<sub>2</sub>OH–CO–[CHOH]<sub>3</sub>–CH<sub>2</sub>OH', c:'có nhóm xeton'},
+        {n:'Chuyển hóa trong môi trường bazơ', f:'Fructozơ ⇄ Glucozơ', c:'OH⁻ → tráng bạc, khử Cu(OH)₂'},
+        {n:'Khử fructozơ', f:'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + H<sub>2</sub> → C<sub>6</sub>H<sub>14</sub>O<sub>6</sub>', c:'Ni, t° → sobitol'},
+      ]
+    },
+    {
+      title:'SACCAROZƠ – MANTOZƠ (C₁₂H₂₂O₁₁)',
+      items:[
+        {n:'Cấu tạo saccarozơ', f:'1 gốc α-glucozơ + 1 gốc β-fructozơ', c:'liên kết qua nguyên tử O'},
+        {n:'Thủy phân saccarozơ', f:'C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> + H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (glucozơ) + C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (fructozơ)', c:'H⁺, t°'},
+        {n:'Saccarozơ + Cu(OH)₂', f:'2C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> + Cu(OH)<sub>2</sub> → (C<sub>12</sub>H<sub>21</sub>O<sub>11</sub>)<sub>2</sub>Cu + 2H<sub>2</sub>O', c:'dd xanh lam'},
+        {n:'Saccarozơ + Ca(OH)₂', f:'C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> + Ca(OH)<sub>2</sub> → C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>·CaO·2H<sub>2</sub>O↓', c:'saccarat canxi'},
+        {n:'Thủy phân mantozơ', f:'C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> + H<sub>2</sub>O → 2C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>', c:'H⁺, t°'},
+        {n:'Mantozơ tráng bạc', f:'C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> + 2AgNO<sub>3</sub> + 3NH<sub>3</sub> + H<sub>2</sub>O → C<sub>12</sub>H<sub>21</sub>O<sub>11</sub>NH<sub>4</sub> + 2Ag↓ + 2NH<sub>4</sub>NO<sub>3</sub>', c:'có nhóm –CHO'},
+      ]
+    },
+    {
+      title:'TINH BỘT – XENLULOZƠ (C₆H₁₀O₅)ₙ',
+      items:[
+        {n:'Thành phần tinh bột', f:'Amilozơ (mạch không nhánh, α-1,4) + Amilopectin (mạch nhánh, α-1,6)', c:'α-glucozơ'},
+        {n:'Thành phần xenlulozơ', f:'Mạch không phân nhánh, β-1,4-glucozit', c:'β-glucozơ'},
+        {n:'Thủy phân tinh bột / xenlulozơ', f:'(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> + nH<sub>2</sub>O → nC<sub>6</sub>H<sub>12</sub>O<sub>6</sub>', c:'H⁺, t°'},
+        {n:'Tinh bột + I₂', f:'Tinh bột + I<sub>2</sub> → hợp chất màu xanh tím', c:'đặc trưng nhận biết'},
+        {n:'Xenlulozơ + HNO₃ đặc/H₂SO₄ đặc', f:'(C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)<sub>3</sub>)<sub>n</sub> + 3nHNO<sub>3</sub> → (C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(ONO<sub>2</sub>)<sub>3</sub>)<sub>n</sub> + 3nH<sub>2</sub>O', c:'xenlulozơ trinitrat (thuốc súng)'},
+        {n:'Xenlulozơ + anhiđrit axetic', f:'(C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)<sub>3</sub>)<sub>n</sub> + 3n(CH<sub>3</sub>CO)<sub>2</sub>O → (C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OCOCH<sub>3</sub>)<sub>3</sub>)<sub>n</sub> + 3nCH<sub>3</sub>COOH', c:'xenlulozơ triaxetat (tơ axetat)'},
+        {n:'Xenlulozơ + CS₂/NaOH', f:'Xenlulozơ → xenlulozơ xantogenat → tơ visco'},
+      ]
+    }
+  ]
+},
+
+/* ══════════════ 3. AMINE – AMINO ACID – PROTEIN ══════════════ */
+{
+  id:'amin', icon:'🧬', name:'Amine – Amino acid – Protein',
+  groups:[
+    {
+      title:'Công thức tổng quát của amine',
+      items:[
+        {n:'Amine bậc 1', f:'R–NH<sub>2</sub>'},
+        {n:'Amine bậc 2', f:'R–NH–R′'},
+        {n:'Amine bậc 3', f:'R–N(R′)–R″'},
+        {n:'Amine no, đơn chức, mạch hở', f:'C<sub>n</sub>H<sub>2n+3</sub>N', c:'n ≥ 1'},
+        {n:'Amine thơm (anilin)', f:'C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>', c:'C₆H₇N · M = 93'},
+        {n:'Metylamin', f:'CH<sub>3</sub>NH<sub>2</sub>', c:'CH₅N · M = 31'},
+        {n:'Đimetylamin', f:'(CH<sub>3</sub>)<sub>2</sub>NH', c:'C₂H₇N'},
+        {n:'Trimetylamin', f:'(CH<sub>3</sub>)<sub>3</sub>N', c:'C₃H₉N'},
+      ]
+    },
+    {
+      title:'Tính chất hóa học của amine',
+      items:[
+        {n:'Tính bazơ (metylamin + nước)', f:'CH<sub>3</sub>NH<sub>2</sub> + H<sub>2</sub>O ⇄ CH<sub>3</sub>NH<sub>3</sub><sup>+</sup> + OH<sup>–</sup>'},
+        {n:'Anilin + HCl', f:'C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub> + HCl → C<sub>6</sub>H<sub>5</sub>NH<sub>3</sub>Cl', c:'anilin tan trong axit'},
+        {n:'Muối anilin + NaOH', f:'C<sub>6</sub>H<sub>5</sub>NH<sub>3</sub>Cl + NaOH → C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub> + NaCl + H<sub>2</sub>O'},
+        {n:'So sánh tính bazơ', f:'CH<sub>3</sub>NH<sub>2</sub> &gt; NH<sub>3</sub> &gt; C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>', c:'gốc đẩy e làm tăng, gốc hút e làm giảm'},
+        {n:'Anilin + nước brom', f:'C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub> + 3Br<sub>2</sub> → C<sub>6</sub>H<sub>2</sub>Br<sub>3</sub>NH<sub>2</sub>↓ + 3HBr', c:'2,4,6-tribromanilin (kết tủa trắng)'},
+        {n:'Anilin + HNO₂ (0–5°C)', f:'C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub> + NaNO<sub>2</sub> + HCl → C<sub>6</sub>H<sub>5</sub>N<sub>2</sub><sup>+</sup>Cl<sup>–</sup> + NaCl + 2H<sub>2</sub>O', c:'muối điazoni'},
+        {n:'Anilin + HNO₂ (đun nóng)', f:'C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub> + HNO<sub>2</sub> → C<sub>6</sub>H<sub>5</sub>OH + N<sub>2</sub>↑ + H<sub>2</sub>O'},
+        {n:'Phản ứng cháy của amine no đơn chức', f:'C<sub>n</sub>H<sub>2n+3</sub>N + (6n+3)/4 O<sub>2</sub> → nCO<sub>2</sub> + (2n+3)/2 H<sub>2</sub>O + 1/2 N<sub>2</sub>'},
+        {n:'Điều chế anilin từ nitrobenzen', f:'C<sub>6</sub>H<sub>5</sub>NO<sub>2</sub> + 6[H] → C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub> + 2H<sub>2</sub>O', c:'Fe + HCl, t°'},
+        {n:'Alkyl hóa amoniac', f:'CH<sub>3</sub>Cl + NH<sub>3</sub> → CH<sub>3</sub>NH<sub>2</sub> + HCl', c:'t°, p'},
+      ]
+    },
+    {
+      title:'AMINO ACID',
+      items:[
+        {n:'Công thức chung', f:'(NH<sub>2</sub>)<sub>x</sub>–R–(COOH)<sub>y</sub>'},
+        {n:'α-amino acid', f:'H<sub>2</sub>N–CH(R)–COOH', c:'nhóm –NH₂ ở C số 2'},
+        {n:'Glycin (Gly)', f:'H<sub>2</sub>N–CH<sub>2</sub>–COOH', c:'C₂H₅NO₂ · M = 75'},
+        {n:'Alanin (Ala)', f:'CH<sub>3</sub>–CH(NH<sub>2
