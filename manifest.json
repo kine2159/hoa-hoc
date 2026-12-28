@@ -1,0 +1,20 @@
+{
+  "name": "Hóa Học 12 - Công thức & Phương trình",
+  "short_name": "Hóa 12",
+  "description": "Toàn bộ công thức và phương trình hóa học lớp 12",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#38bdf8",
+  "orientation": "portrait",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
